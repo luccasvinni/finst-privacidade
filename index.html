@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- Gerado por tool/politica/gerar_politica.dart a partir de
+     POLITICA-DE-PRIVACIDADE.md. Não edite aqui: edite o .md e regere. -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -111,6 +113,37 @@
       font-size: 13px;
       color: var(--text-muted);
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 14.5px;
+      color: #333333;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-weight: 600;
+      color: var(--text);
+    }
+    code {
+      font-family: inherit;
+      background-color: #F4F6F8;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    a {
+      color: var(--text);
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
@@ -118,92 +151,103 @@
     <div class="header">
       <div class="logo"><span>Finst</span></div>
       <h1>Política de Privacidade</h1>
-      <p class="date">Última atualização: 3 de novembro de 2026</p>
+      <p class="date">Última atualização: 24 de dezembro de 2026</p>
+      <p class="meta"><strong>Responsável:</strong> Luvi Studio<br>
+        <strong>Contato:</strong> <a href="mailto:contato@appfinst.com">contato@appfinst.com</a></p>
     </div>
 
-    <p>A sua privacidade é uma prioridade absoluta no <strong>Finst</strong>. Esta Política de Privacidade explica como o aplicativo Finst (desenvolvido por Luvi Studio) lida com seus dados, demonstrando nosso compromisso com a transparência, segurança da informação e em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018) e as diretrizes do Google Play Console.</p>
-
-    <div class="highlight-box">
-      <p><strong>Nosso compromisso:</strong> Suas informações financeiras são suas. O Finst utiliza armazenamento local criptografado (AES-256 via SQLCipher) e <strong>não vende nem compartilha seus dados</strong> com terceiros para fins de publicidade.</p>
-    </div>
-
-    <h2>1. Dados Coletados e Finalidades</h2>
-    
-    <h3>1.1. Dados de Conta e Autenticação</h3>
+    <p>O Finst é um aplicativo de finanças pessoais. Esta política descreve o que ele guarda, o que sai do seu aparelho e o que você pode fazer a respeito.</p>
+    <p>O princípio que rege o app: <strong>seus dados financeiros ficam no seu aparelho.</strong> O que sai daqui está listado abaixo, item por item, e nada além disso.</p>
+    <h2>1. O que fica só no seu aparelho</h2>
+    <p>Tudo que você registra no app — contas, cartões, faturas, lançamentos, categorias, metas, limites, dívidas, tags e observações — é gravado num banco de dados <strong>criptografado no próprio aparelho</strong> (SQLCipher, AES-256). A chave fica no armazenamento seguro do sistema (Keystore no Android, Chaves no iPhone) e nunca sai dali.</p>
+    <p>Também ficam apenas no aparelho, em arquivo criptografado:</p>
     <ul>
-      <li><strong>Dados:</strong> Endereço de e-mail e credenciais de acesso seguras (gerenciadas via Supabase Auth).</li>
-      <li><strong>Finalidade:</strong> Criação de conta, login seguro e recuperação de acesso.</li>
+      <li>seu apelido, telefone e data de nascimento;</li>
+      <li>suas preferências (tema, cor, ordem dos cards, renda planejada);</li>
+      <li>o PIN de bloqueio, guardado como hash (PBKDF2-SHA256 com sal), nunca em texto legível.</li>
     </ul>
-
-    <h3>1.2. Dados Financeiros</h3>
+    <p>Sua foto de perfil e os avisos mostrados no widget da tela inicial ficam na área privada do app, a que outros aplicativos não têm acesso, sem criptografia própria.</p>
+    <p>O backup automático do Android está <strong>desativado</strong> para o app, para que esses arquivos não sejam copiados pelo sistema nem transferidos entre aparelhos por fora do nosso próprio backup.</p>
+    <h2>2. O que sai do aparelho</h2>
+    <h3>2.1. E-mail e senha de login</h3>
+    <p>Para criar conta e entrar, seu e-mail e sua senha vão para o <strong>Supabase</strong>, que hospeda a autenticação. A senha nunca é armazenada por nós em texto legível. O nome que você informa no cadastro também fica guardado junto do seu login.</p>
+    <p>Se você entrar com o Google ou com a Apple, recebemos deles o seu e-mail, um identificador da sua conta e, se você permitir, o seu nome. Não recebemos a sua senha.</p>
+    <h3>2.2. Backup na nuvem (criptografado, com a chave guardada por nós)</h3>
+    <p>Se você usa o backup na nuvem, o app monta uma cópia dos seus dados, <strong>criptografa no aparelho</strong> (AES-256-GCM) e só então envia. O envelope viaja por conexão protegida (HTTPS/TLS) e fica cifrado no servidor: sem a chave, é um bloco de bytes.</p>
+    <p>Desta versão em diante, ao entrar na sua conta o app <strong>envia a chave que abre esse envelope para o nosso servidor</strong>, onde ela fica guardada ligada à sua conta. É isso que faz reinstalar o app, ou trocar de aparelho, deixar de perder o backup: depois desse login, entrar na conta basta para restaurar. Backups feitos antes desta versão, os de contas que não entraram de novo desde então e os de contas cujo plano não inclui o backup na nuvem (a chave só é guardada para o Premium e para a cortesia vitalícia) continuam dependendo do código de recuperação. Uma chave que já subiu continua guardada conosco mesmo que o plano mude depois: não a apagamos quando a assinatura termina. Ela sai junto com a conta, se você excluir a conta.</p>
+    <p>No banco de dados a chave não está legível: ela fica embrulhada por um segredo que não está dentro do app nem guardado no banco. Uma cópia do banco de dados, sozinha, não abre backup nenhum.</p>
+    <p>A consequência, dita sem rodeio: como a chave fica conosco, <strong>temos a capacidade técnica de abrir o conteúdo do seu backup</strong>. Até a versão anterior desta política isso não era possível, porque a chave vivia só no seu aparelho. O texto mudou porque o fato mudou.</p>
+    <p>O <strong>código de recuperação</strong>, em Configurações › Backup, continua existindo: é ele que abre os arquivos que você exporta pelo app, e serve como cópia extra da chave. O que ele deixou de ser é a única forma de restaurar num aparelho novo.</p>
+    <h3>2.3. Consultor de IA, chat e retrospectiva (opcional, desligado por padrão)</h3>
+    <p>Antes do primeiro envio de dados a qualquer recurso de inteligência artificial, o app mostra um aviso explicando o que será enviado e pede a sua <strong>permissão explícita</strong> (registrada por conta). Se você escolher &quot;Agora não&quot;, nenhum dado sai do aparelho.</p>
+    <p>Quando você autoriza e ativa o Consultor de IA, o app envia um <strong>resumo financeiro</strong> para o nosso servidor e de lá para a <strong>Anthropic</strong>, que opera o modelo de IA (Claude). Esse resumo contém:</p>
     <ul>
-      <li><strong>Dados:</strong> Transações (receitas e despesas), contas, cartões (nome/apelido, dia de fechamento e vencimento) e metas orçamentárias.</li>
-      <li><strong>Finalidade:</strong> Exclusivamente para fornecer as funcionalidades de controle financeiro, gráficos, projeções e lembretes solicitados pelo usuário.</li>
+      <li>totais do mês, saldos, projeções e percentuais;</li>
+      <li>nomes de categorias e valores por categoria;</li>
+      <li>nomes dos seus cartões, das suas contas de investimento e reserva e das suas metas, para que a resposta aponte o lugar certo (&quot;a fatura do cartão tal&quot;);</li>
+      <li>os lançamentos do mês atual e do anterior: <strong>dia, descrição e valor</strong>;</li>
+      <li>se você ativar a Memória da IA, as memórias salvas localmente no aparelho.</li>
     </ul>
-
-    <h3>1.3. Gravação de Áudio / Microfone (Comandos por Voz)</h3>
+    <p>Nas versões do app lançadas depois de 24 de dezembro de 2026, identificadores que aparecem nas descrições e nesses nomes são substituídos por marcadores antes do envio: CPF, CNPJ, telefone, e-mail e chave Pix aleatória. Nas versões anteriores, parte desses dados podia ir junto quando estava escrita na descrição ou no nome. Os quatro dígitos finais do cartão são mantidos, porque sozinhos não identificam ninguém.</p>
+    <p><strong>Não são enviados:</strong> observações, etiquetas, os nomes que você cadastra em Pessoas, nem qualquer dado de perfil.</p>
+    <p>O resumo é usado apenas para gerar a resposta e <strong>não é armazenado</strong> no nosso servidor. O tratamento pela Anthropic segue a política dela, que não usa o conteúdo de chamadas de API para treinar modelos.</p>
+    <p>Com o Consultor desligado ou sem a sua permissão, nada disso é enviado.</p>
+    <h3>2.4. Comando de voz (opcional)</h3>
+    <p>Antes do primeiro comando de voz na sua conta, o app também pede a sua <strong>permissão explícita</strong> para enviar o texto transcrito à IA. Ao usar o comando de voz, o áudio é transcrito <strong>pelo próprio sistema operacional do aparelho</strong> (Android ou iOS) e só o texto resultante é enviado ao nosso servidor e à <strong>Anthropic</strong>. O áudio não é gravado nem enviado por nós.</p>
+    <p>Para preencher o lançamento, o texto vai acompanhado dos nomes das suas contas, cartões e categorias e de até dez hábitos recentes: a descrição de lançamentos parecidos e onde você costuma registrá-los. A troca de identificadores por marcadores, descrita no item 2.3, vale também aqui.</p>
+    <h3>2.5. Suporte</h3>
+    <p>Ao enviar uma mensagem pelo suporte, vão para o nosso servidor e de lá, por e-mail (via <strong>Resend</strong>), para o nosso endereço de atendimento: o assunto, a mensagem, o seu e-mail de login, a versão do app, o modelo do aparelho, a versão do sistema e, <strong>se você anexar</strong>, a captura de tela que escolher. A captura é enviada exatamente como você a viu — confira antes de anexar.</p>
+    <h3>2.6. Assinatura</h3>
+    <p>A compra do plano é processada pela loja em que você assinou (<strong>Google Play</strong> ou <strong>App Store</strong>). O app envia ao nosso servidor apenas o comprovante da compra, para confirmar com a loja que ela é válida. Não recebemos nem guardamos dados do seu cartão ou forma de pagamento.</p>
+    <h3>2.7. E-mails do Finst</h3>
+    <p>Podemos mandar e-mails para o endereço da sua conta com novidades do app, mudanças nesta política ou avisos sobre a sua conta e a sua assinatura. O envio é feito pelo <strong>Resend</strong>, que recebe só o seu e-mail para fazer a entrega. Todo e-mail de novidades tem o link &quot;Não quero mais receber&quot;, que tira você da lista na hora. Avisos sobre a sua conta e a sua assinatura continuam chegando.</p>
+    <h3>2.8. Último acesso</h3>
+    <p>Quando você abre o app, registramos no nosso servidor a data do acesso, a versão do app e a plataforma (Android ou iOS), ligadas à sua conta. Serve para saber quais versões ainda estão em uso. Não registramos o que você faz dentro do app. O registro é apagado junto com a conta.</p>
+    <h3>2.9. Quem vê os dados da sua conta</h3>
+    <p>O responsável pelo Finst tem uma tela interna, usada para dar suporte e acompanhar o uso do app, que lista as contas cadastradas com: e-mail, data de cadastro, último acesso, versão e plataforma, plano, data do último backup e quantas vezes a IA foi usada no mês. Essa tela não mostra lançamentos, saldos nem o conteúdo do backup.</p>
+    <p>O nosso servidor fica nos Estados Unidos, hospedado pelo Supabase.</p>
+    <h2>3. Notificações do seu banco (captura)</h2>
+    <p>Se você ativar a Caixa de Entrada e conceder o acesso a notificações, o app passa a ler as notificações <strong>apenas dos aplicativos que você autorizar, um a um</strong>.</p>
     <ul>
-      <li><strong>Finalidade:</strong> Usado exclusivamente no momento em que você clica para ditar lançamentos por comando de voz.</li>
-      <li><strong>Privacidade:</strong> O áudio é processado em tempo real no dispositivo e <strong>não é armazenado permanentemente</strong> em nossos servidores.</li>
+      <li>De aplicativos <strong>não autorizados</strong>, guardamos somente o nome do pacote, para poder perguntar se você quer autorizá-lo. O conteúdo é descartado no ato.</li>
+      <li>De aplicativos autorizados, o texto é guardado <strong>criptografado no aparelho</strong> e só vira lançamento depois que você confirmar.</li>
+      <li>O que você não confirmar é apagado automaticamente em 30 dias.</li>
     </ul>
-
-    <h3>1.4. Notificações e Alarmes Exatos</h3>
+    <p>Esse texto <strong>não é enviado a nenhum servidor</strong>. Se o Consultor de IA estiver ligado, a descrição, o valor e a data do lançamento que você confirmar entram no resumo descrito no item 2.3, como qualquer outro lançamento.</p>
+    <p>Você pode revogar esse acesso a qualquer momento nas configurações do Android.</p>
+    <p>No iPhone, o app não lê notificações. A captura funciona por uma automação do app Atalhos que você cria: a cada pagamento com o Apple Pay, o Atalhos entrega ao Finst o valor e o nome do estabelecimento. Esses dados esperam a sua confirmação no aparelho e não são enviados a nenhum servidor antes dela. Depois de confirmados, valem as mesmas regras de qualquer outro lançamento.</p>
+    <h2>4. O que não fazemos</h2>
     <ul>
-      <li><strong>Finalidade:</strong> Lembretes diários e avisos de vencimento de faturas de cartões e contas a pagar.</li>
+      <li>Não usamos ferramentas de análise de comportamento, rastreamento ou publicidade. O app não contém SDK de anúncios nem de analytics.</li>
+      <li>Não vendemos, alugamos nem compartilhamos seus dados com terceiros para fins comerciais.</li>
+      <li>Não lemos o conteúdo do seu backup. A chave dele fica guardada conosco (item 2.2), o que nos torna tecnicamente capazes de abri-lo.</li>
+      <li>Não acessamos sua localização, seus contatos, suas mensagens ou seus arquivos.</li>
     </ul>
-
-    <h3>1.5. Biometria e PIN</h3>
-    <ul>
-      <li><strong>Finalidade:</strong> Bloqueio e proteção do aplicativo no aparelho. O Finst não tem acesso à sua impressão digital; o desbloqueio é gerenciado com segurança pelo próprio Android.</li>
-    </ul>
-
-    <h2>2. Segurança e Criptografia</h2>
-    <ul>
-      <li><strong>Criptografia em Trânsito:</strong> Toda comunicação é realizada via HTTPS/TLS criptografado.</li>
-      <li><strong>Criptografia em Repouso:</strong> O banco de dados local no aparelho é criptografado com o algoritmo AES-256.</li>
-      <li><strong>Backup na nuvem:</strong> se você usa o backup na nuvem, o app monta uma cópia dos seus dados, criptografa no próprio aparelho (AES-256-GCM) e só então envia. O servidor guarda um bloco indecifrável.</li>
-      <li><strong>Custódia da chave do backup:</strong> a partir da versão 1.20.0, ao entrar na sua conta o app envia a chave que abre esse backup para o nosso servidor, onde ela fica guardada ligada à sua conta. É isso que faz reinstalar o app, ou trocar de aparelho, deixar de perder o backup. Backups feitos antes dessa versão, os de contas que não entraram de novo desde então e os de contas cujo plano não inclui o backup na nuvem continuam dependendo do código de recuperação. Uma chave que já subiu continua guardada mesmo que o plano mude depois; ela sai junto com a conta, se você excluir a conta.</li>
-      <li><strong>O que isso significa:</strong> no banco de dados a chave não está legível — fica protegida por um segredo que não está dentro do app nem guardado no banco, de modo que uma cópia do banco, sozinha, não abre backup nenhum. Mas, como a chave fica conosco, <strong>temos a capacidade técnica de abrir o conteúdo do seu backup</strong>. Não lemos o conteúdo do seu backup. Até a revisão anterior desta política essa capacidade não existia, porque a chave vivia só no seu aparelho. O texto mudou porque o fato mudou.</li>
-      <li><strong>Código de recuperação:</strong> continua disponível em Configurações &rsaquo; Backup. Ele é a chave dos arquivos de backup que você exporta pelo app e serve como cópia adicional, mas deixou de ser a única forma de restaurar os dados em um novo aparelho.</li>
-    </ul>
-
-    <h2 id="exclusao">3. Exclusão de Conta e Direitos do Usuário</h2>
-    <p>Você pode excluir sua conta e todos os dados associados a ela a qualquer
-    momento, por qualquer um dos dois caminhos abaixo.</p>
-
-    <h3>Pelo aplicativo</h3>
-    <p>Acesse <code>Configurações &gt; Excluir minha conta</code> e confirme.</p>
-
-    <h3>Sem o aplicativo instalado</h3>
-    <p>Envie um e-mail para
-    <a href="mailto:luccas.vinni@gmail.com?subject=Exclus%C3%A3o%20de%20conta%20%E2%80%94%20Finst">luccas.vinni@gmail.com</a>
-    com o assunto <strong>"Exclusão de conta — Finst"</strong>, informando o
-    e-mail cadastrado. O pedido é atendido em até 7 dias.</p>
-
-    <h3>O que é excluído</h3>
-    <ul>
-      <li>seu registro de login (e-mail e senha);</li>
-      <li>o backup na nuvem, se existir;</li>
-      <li>os registros de assinatura e de uso dos recursos de IA;</li>
-      <li>os dados guardados no aparelho.</li>
-    </ul>
-
-    <h3>O que é retido</h3>
-    <p><strong>Nada.</strong> A exclusão é imediata e definitiva: não há período
-    de arrependimento, não guardamos cópia e não há retenção posterior. Registros
-    de compra mantidos pelo Google Play seguem a política da própria Google e não
-    estão sob nosso controle.</p>
-
-    <p>Se quiser apagar apenas os dados e manter a conta, use
-    <code>Configurações &gt; Zerar Todos os Dados</code>. Para levar seus dados
-    embora antes de excluir, use <code>Configurações &gt; Backup &gt; Exportar</code>.</p>
-
-    <h2>4. Contato</h2>
-    <p>Para dúvidas, suporte ou solicitações sobre esta política, entre em contato conosco:</p>
-    <ul>
-      <li><strong>Desenvolvedor:</strong> Luvi Studio / Luccas Vinnicius</li>
-      <li><strong>E-mail:</strong> luccas.vinni@gmail.com</li>
-    </ul>
+    <h2>5. Permissões que o app pede, e por quê</h2>
+    <table>
+      <thead><tr><th>Permissão</th><th>Para quê</th></tr></thead>
+      <tbody>
+        <tr><td>Internet</td><td>login, backup, IA e suporte</td></tr>
+        <tr><td>Microfone</td><td>comando de voz, só enquanto você o usa</td></tr>
+        <tr><td>Notificações</td><td>lembretes e avisos de vencimento</td></tr>
+        <tr><td>Alarmes e lembretes</td><td>disparar o lembrete na hora certa</td></tr>
+        <tr><td>Biometria ou Face ID</td><td>desbloquear o app, se você ativar</td></tr>
+        <tr><td>Câmera e fotos</td><td>escolher a sua foto de perfil e a das pessoas que você cadastra, e anexar uma captura de tela ao suporte</td></tr>
+        <tr><td>Acesso a notificações (só no Android)</td><td>ler as notificações dos apps que você autorizar (item 3)</td></tr>
+      </tbody>
+    </table>
+    <h2 id="exclusao">6. Seus direitos e a exclusão da conta</h2>
+    <p>Estes são os seus direitos pela Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), e o caminho de cada um dentro do app.</p>
+    <p><strong>Exportar:</strong> Configurações › Backup › Exportar gera um arquivo com todos os seus dados.</p>
+    <p><strong>Apagar os dados sem apagar a conta:</strong> Configurações › Zerar Todos os Dados.</p>
+    <p><strong>Excluir a conta e tudo que existe dela:</strong> Configurações › Excluir minha conta. Isso remove, de forma imediata e definitiva, o seu registro de login, o backup na nuvem e a chave guardada dele, os registros de assinatura e de uso dos recursos de IA, e os dados do aparelho. Nas versões do app lançadas até 24 de dezembro de 2026, a foto de perfil e o PIN podiam continuar no aparelho.</p>
+    <p><strong>Excluir a conta sem o app instalado:</strong> envie um e-mail para <a href="mailto:contato@appfinst.com">contato@appfinst.com</a> com o assunto <strong>&quot;Exclusão de conta — Finst&quot;</strong>, informando o e-mail cadastrado. O pedido é atendido em até 7 dias.</p>
+    <p><strong>O que é retido depois da exclusão:</strong> nada. Não há período de arrependimento, não guardamos cópia e não há retenção posterior. Registros de compra mantidos pelo Google Play ou pela App Store seguem a política de cada loja e não estão sob nosso controle.</p>
+    <p>Você também pode pedir qualquer uma dessas coisas pelo mesmo e-mail.</p>
+    <h2>7. Crianças</h2>
+    <p>O Finst não é direcionado a menores de 13 anos e não coletamos conscientemente dados de crianças.</p>
+    <h2>8. Mudanças nesta política</h2>
+    <p>Esta política é revisada quando o app muda. A data no topo indica a última revisão, e o que mudou fica escrito no próprio item: a custódia da chave do backup, por exemplo, está no item 2.2, que diz também o que valia antes dela.</p>
 
     <footer>
       &copy; 2026 Finst — Todos os direitos reservados.
